@@ -18,7 +18,16 @@ public class OpenApiConfig {
                         .title("messmate API")
                         .version("1.0")
                         .description("API documentation for messmate System")
-                ) ;
+                )
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
+                .components(new Components().addSecuritySchemes(
+
+                        "bearerAuth" , new SecurityScheme()
+                                .type(SecurityScheme.Type.HTTP)
+                                .scheme("bearer")
+                                .bearerFormat("JWT")
+                                .in(SecurityScheme.In.HEADER)
+                                .name("Authorization")  ) );
 //                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
 //                .components(new Components().addSecuritySchemes(
 //
