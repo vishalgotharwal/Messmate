@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
 
     @Autowired UserregisterService userregisterService ;
-    @PostMapping("/regsiter")
+    @PostMapping("/register")
     public ApiResponse<UserregsiterDTO> userregister (@RequestBody UserregsiterDTO userregsiterDTO) {
 
         UserregsiterDTO dto =   userregisterService.saveUser(userregsiterDTO) ;
