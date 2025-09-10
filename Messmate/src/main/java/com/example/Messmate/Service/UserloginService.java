@@ -25,6 +25,11 @@ public class UserloginService {
     public ApiResponse<String> loginservice(UserloginDTO userloginDTO) {
 
       Optional<UsersModel>getuserdetails =  userloginRepository.findByEmail(userloginDTO.getEmail()) ;
+      Long Userid = getuserdetails.get().getId()  ;
+
+      if(Userid == null){
+          throw new RuntimeException("userid is missing ") ;
+      }
 
       if(getuserdetails.isEmpty()){
           return  new ApiResponse<>(false , null , "Email not found" , 400) ;
@@ -50,7 +55,7 @@ if(!password.equals(actualPassword ) ){
 }
 
         // Generate JWT token
-        String token = jwtCreator.generateToken( RoleName  );
+        String token = jwtCreator.generateToken( RoleName  , Userid );
 if(token == null){
     throw new RuntimeException("Token generation failed");
 }
