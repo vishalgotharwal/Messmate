@@ -1,6 +1,7 @@
 package com.example.Messmate.Model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,6 +22,7 @@ public class RoleModel {
     @Column(name = "rolename")
     private  String rolename ;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "role")
     private List<UsersModel> usersModelList ;
 }
